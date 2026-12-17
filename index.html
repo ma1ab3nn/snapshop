@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SnapShop</title>
+<meta name="description" content="Take a photo, get a list of the items in it, and jump to the cheapest UK retailer for each.">
+<meta name="theme-color" content="#1b1f3b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <h1>SnapShop</h1>
+  <button id="settingsBtn" class="ghost" aria-label="Settings">Settings</button>
+</header>
+
+<main>
+  <section id="start" class="hero">
+    <p class="lede">Take a photo. Get a list of everything in it, with a link to the cheapest UK seller for each item.</p>
+    <label class="cta" for="photo">Take or choose a photo</label>
+    <input id="photo" type="file" accept="image/*" capture="environment" hidden>
+    <p id="modeNote" class="note"></p>
+  </section>
+
+  <section id="result" hidden>
+    <div class="stage">
+      <img id="preview" alt="Your photo">
+      <canvas id="boxes" aria-hidden="true"></canvas>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div class="tools" id="tools" hidden>
+      <h2 id="count"></h2>
+      <button id="copyBtn" class="ghost">Copy list</button>
+      <label class="ghost" for="photo">New photo</label>
+    </div>
+    <ol id="items" class="items"></ol>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form method="dialog" id="settingsForm">
+    <h2>Detection settings</h2>
+    <p>With no key, SnapShop runs a small model on your phone. It is free and private, but it only knows about 80 general things, such as "cup", "laptop" or "chair".</p>
+    <p>Add a free <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google Gemini API key</a> and it can name specific products, including the brand and model when they're visible. The key stays on this device.</p>
+    <label>Gemini API key
+      <input id="apiKey" type="password" autocomplete="off" placeholder="Leave blank for on-device mode">
+    </label>
+    <label>Gemini model
+      <input id="model" type="text" autocomplete="off">
+    </label>
+    <div class="row">
+      <button value="cancel" class="ghost">Cancel</button>
+      <button id="saveBtn" value="save" class="cta small">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js" defer></script>
+</body>
+</html>
