@@ -14,7 +14,7 @@ A mobile web app (PWA). Take a photo, get a list of the items in it, and open th
 
 The app is hosted on **GitHub Pages**, served straight from this repo's `main` branch. It has no build step.
 
-- **Live app:** `https://<your-username>.github.io/snapshop/`
+- **Live app:** https://ma1ab3nn.github.io/snapshop/
 - **Update it:** commit changes to `main`, and Pages republishes within a minute or two.
 - **Pages settings:** Settings → Pages → Deploy from a branch → `main` / `(root)`.
 - **Test locally:** run `npx serve .` and open the address it prints.
