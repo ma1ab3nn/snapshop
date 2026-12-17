@@ -12,14 +12,16 @@ A mobile web app (PWA). Take a photo, get a list of the items in it, and open th
 
 ## Run it
 
-Any static host works. It needs HTTPS for the camera and to install as an app.
+The app is hosted on **GitHub Pages**, served straight from this repo's `main` branch. It has no build step.
 
-```
-npx serve .          # local test
-npx vercel deploy    # or drag the folder into Netlify / GitHub Pages
-```
+- **Live app:** `https://<your-username>.github.io/snapshop/`
+- **Update it:** commit changes to `main`, and Pages republishes within a minute or two.
+- **Pages settings:** Settings → Pages → Deploy from a branch → `main` / `(root)`.
+- **Test locally:** run `npx serve .` and open the address it prints.
 
-On your phone, open the URL and choose "Add to Home Screen".
+To install it on your phone, open the live URL, then use Share → **Add to Home Screen** in Safari, or **Install app** in Chrome. HTTPS is needed for the camera and for installing, and GitHub Pages provides it.
+
+Any other static host (Netlify, Cloudflare Pages and so on) also works if you move it later.
 
 ## Known limits and next steps
 
